@@ -1,0 +1,33 @@
+
+{% extends 'employee/base.html' %}
+{% block title %}Add Employee{% endblock %}
+{% block page_heading %}Add New Employee{% endblock %}
+{% block content %}
+<div class="card">
+    <h3>Add Employee Information</h3>
+    <p>Enter employee details below.</p>
+    <p>-------------</p>
+    <form method="POST">
+        {% csrf_token %}
+        {% for field in form %}
+            <div class="form-group">
+                <label for="{{ field.id_for_label }}">
+                    {{ field.label }}
+                </label>
+                {{ field }}
+                {% if field.errors %}
+                    <small style="color:red;">
+                        {{ field.errors }}
+                    </small>
+                {% endif %}
+            </div>
+        {% endfor %}
+        <button type="submit" class="btn btn-primary">
+            Save Employee
+        </button>
+        <a href="{% url 'employee_list' %}" class="btn btn-danger">
+            Cancel
+        </a>
+    </form>
+</div>
+{% endblock %}

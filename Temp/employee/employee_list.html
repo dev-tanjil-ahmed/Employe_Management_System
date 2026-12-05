@@ -1,0 +1,47 @@
+{% extends 'employee/base.html' %}
+
+{% block title %}Employee List{% endblock %}
+
+{% block page_heading %}All Employees{% endblock %}
+
+{% block content %}
+
+<div class="card">
+
+    <h3>Employee Information</h3>
+
+    <div class="table-container">
+        <table>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Name</th>
+                    <th>Department</th>
+                    <th>Designation</th>
+                    <th>Salary</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for employee in employees %}
+                <tr>
+                    <td>{{ employee.employee_name }}</td>
+                    <td>{{ employee.get_department_display }}</td>
+                    <td>{{ employee.designation }}</td>
+                    <td>{{ employee.salary }}</td>
+                    <td>{{ employee.get_status_display }}</td>
+                </tr>
+
+                {% empty %}
+                <tr>
+                    <td colspan="6">No Employee Found!</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+</div>
+
+{% endblock %}

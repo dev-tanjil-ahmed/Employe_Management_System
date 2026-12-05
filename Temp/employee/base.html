@@ -1,0 +1,125 @@
+
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>{% block title %}Employee Management{% endblock %}</title>
+
+    <link rel="stylesheet" href="{% static 'employees/css/style.css' %}">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    {% block extra_css %}{% endblock %}
+</head>
+
+<body>
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+
+        <div class="logo">
+            <i class="fa-solid fa-users-gear"></i>
+            <span>EMS</span>
+        </div>
+
+        <div class="menu-title">MAIN MENU</div>
+
+        <nav class="nav-menu">
+
+            <a href="{% url 'dashboard' %}"
+            class="nav-link {% if request.resolver_match.url_name == 'dashboard' %}active{% endif %}">
+                <i class="fa-solid fa-gauge-high"></i>
+                <span>Dashboard</span>
+            </a>
+
+            <a href="{% url 'employee_list' %}"
+            class="nav-link {% if request.resolver_match.url_name == 'employee_list' %}active{% endif %}">
+                <i class="fa-solid fa-users"></i>
+                <span>Employees</span>
+            </a>
+
+            <a href="{% url 'employee_create' %}"
+            class="nav-link {% if request.resolver_match.url_name == 'employee_create' %}active{% endif %}">
+                <i class="fa-solid fa-user-plus"></i>
+                <span>Add Employee</span>
+            </a>
+
+            <a href="{% url 'department_list' %}"
+            class="nav-link {% if request.resolver_match.url_name == 'department_list' %}active{% endif %}">
+                <i class="fa-solid fa-building"></i>
+                <span>Departments</span>
+            </a>
+
+        </nav>
+
+        <div class="sidebar-bottom">
+            <div class="menu-title">SYSTEM</div>
+
+            <a href="#" class="nav-link">
+                <i class="fa-solid fa-gear"></i>
+                <span>Settings</span>
+            </a>
+        </div>
+
+    </aside>
+
+
+    <!-- Main Content -->
+    <main class="main-content">
+
+        <!-- Top Navbar -->
+        <header class="topbar">
+
+            <div>
+                <h2>{% block page_heading %}Dashboard{% endblock %}</h2>
+                <p>Employee Management System</p>
+            </div>
+
+            <div class="profile">
+                <div class="profile-icon">
+                    <i class="fa-solid fa-user"></i>
+                </div>
+
+                <div class="profile-info">
+                    <h4>Admin</h4>
+                    <span>Administrator</span>
+                </div>
+            </div>
+
+        </header>
+
+
+        <!-- Page Content -->
+        <section class="content">
+
+            {% if messages %}
+                {% for message in messages %}
+                    <div class="alert {{ message.tags }}">
+                        {{ message }}
+                    </div>
+                {% endfor %}
+            {% endif %}
+
+            {% block content %}
+            {% endblock %}
+
+        </section>
+
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>© 2026 Employee Management System. All rights reserved.</p>
+        </footer>
+
+    </main>
+
+    {% block extra_js %}{% endblock %}
+
+</body>
+</html>

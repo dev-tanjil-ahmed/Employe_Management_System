@@ -1,0 +1,64 @@
+{% extends 'employee/base.html' %}
+{% block title %} Dashboard{% endblock title %}
+{% block page_heading %}Dashboard{% endblock %}
+
+{% block content %}
+    <p>Welcome to the Employee Management System!</p>
+    <div class="card">
+        <h3>Employee Statistics</h3>
+        <p>Total Employees: {{ total_employees }}</p>
+        <p>Active Employees: {{ active_employees }}</p>
+        <p>Inactive Employees: {{ inactive_employees }}</p>
+    </div>
+    <form method="GET">
+
+        <!-- Search -->
+        <input type="text"
+            name="search"
+            placeholder="Search employee..."
+            value="{{ request.GET.search }}">
+
+        <!-- Department Filter -->
+        <select name="department">
+            <option value="">All Departments</option>
+
+            {% for dept in departments %}
+                <option value="{{ dept.id }}"
+                    {% if request.GET.department == dept.id|stringformat:"s" %}
+                        selected
+                    {% endif %}>
+                    {{ dept.name }}
+                </option>
+            {% endfor %}
+        </select>
+
+        <button type="submit">Search & Filter</button>
+
+        <a href="{% url 'employee_list' %}">Reset</a>
+
+    </form>
+    <div class="card">
+        <h2>Benefits of Employee Management System</h2>
+
+<ul>
+    <li><strong>Centralized Employee Records</strong> – Store and manage all employee information in one place.</li>
+
+    <li><strong>Time Saving</strong> – Reduce manual work and simplify daily administrative tasks.</li>
+
+    <li><strong>Easy Employee Tracking</strong> – Quickly view employee details, job roles, and department information.</li>
+
+    <li><strong>Department Management</strong> – Organize employees according to their departments.</li>
+
+    <li><strong>Improved Data Accuracy</strong> – Reduce errors caused by manual data entry.</li>
+
+    <li><strong>Better Organization</strong> – Keep employee records structured and easily accessible.</li>
+
+    <li><strong>Quick Search and Filtering</strong> – Find employees using names, IDs, or departments.</li>
+
+    <li><strong>Increased Productivity</strong> – Help administrators manage employees more efficiently.</li>
+
+    <li><strong>Easy Record Updates</strong> – Add, edit, view, and delete employee information easily.</li>
+
+    <li><strong>Better Decision Making</strong> – Access organized employee information for better management decisions.</li>
+</ul>
+{% endblock %}
